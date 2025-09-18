@@ -382,6 +382,38 @@
                     <button class="exercise-button px-4 py-2 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 transition-colors duration-200" data-exercise="simon">Résoudre</button>
                 </div>
             </div>
+            
+            <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 mb-6">
+                <h3 class="font-bold text-blue-700 mb-2">Exercice 15 : Eliot CODEX (Non-cadre)</h3>
+                <p class="text-blue-600 text-sm">SA BUROLI (24 salariés), AT 2%, VM 0%. Eliot est non-cadre, salaire de base 3394,04 €, 1h supplémentaire à 25%. Retenue de 147,25 € pour 10 jours de CP. Taux PAS 8%. Mutuelle salariale 43,20 € / patronale 43,20 €.</p>
+                <div class="text-center mt-4">
+                    <button class="exercise-button px-4 py-2 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 transition-colors duration-200" data-exercise="eliot">Résoudre</button>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 mb-6">
+                <h3 class="font-bold text-blue-700 mb-2">Exercice 16 : Samy RODIA (Non-cadre)</h3>
+                <p class="text-blue-600 text-sm">SA BUROLI (24 salariés), AT 2%, VM 0.65%. Samy est non-cadre, salaire de base 2500 €. Taux PAS 4.05%. Mutuelle salariale 43,20 € / patronale 43,20 €.</p>
+                <div class="text-center mt-4">
+                    <button class="exercise-button px-4 py-2 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 transition-colors duration-200" data-exercise="samy">Résoudre</button>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 mb-6">
+                <h3 class="font-bold text-blue-700 mb-2">Exercice 17 : Léo BURO (Non-cadre)</h3>
+                <p class="text-blue-600 text-sm">SA BUROLI (24 salariés), AT 2%, VM 0.65%. Léo est non-cadre, salaire de base 3000 €, 12h sup à 25% et 2h sup à 50%. AN véhicule 1039,56 €. Acompte de 1000 €. Taux PAS 4.05%. Mutuelle salariale 72 € / patronale 72 €.</p>
+                <div class="text-center mt-4">
+                    <button class="exercise-button px-4 py-2 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 transition-colors duration-200" data-exercise="leo">Résoudre</button>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 mb-6">
+                <h3 class="font-bold text-blue-700 mb-2">Exercice 18 : Lina CARNET (Cadre)</h3>
+                <p class="text-blue-600 text-sm">SA BUROLI (24 salariés), AT 2%, VM 0.65%. Lina est cadre, salaire de base 4875,50 €. 17h sup à 25% et 2h sup à 50%. AN véhicule 94,50 €. Taux PAS 4.05%. Mutuelle salariale 43,20 € / patronale 43,20 €.</p>
+                <div class="text-center mt-4">
+                    <button class="exercise-button px-4 py-2 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 transition-colors duration-200" data-exercise="lina">Résoudre</button>
+                </div>
+            </div>
 
         </div>
         
@@ -503,7 +535,7 @@
                     <h3 class="text-lg font-bold text-gray-700 mb-2">8) Méthode Jours calendaires moyens</h3>
                     <p class="text-sm text-gray-600 mb-2"><strong>Règle :</strong> Cette méthode forfaitaire, dite "du trentième", utilise un diviseur fixe (souvent 30,42 ou 30). Elle est simple mais moins précise que la méthode réelle. Elle peut être utilisée si elle est prévue par un accord d'entreprise et n'est pas moins favorable pour le salarié.</p>
                     <p class="text-sm text-gray-600 mb-2"><strong>Formule :</strong> `(Salaire mensuel × Jours calendaires d’absence) ÷ Jours calendaires moyens (30,42)`</p>
-                    <p class="text-sm text-gray-600 mb-2"><strong>Exemple :</strong> Julie, avec un salaire de 2 000 €, est absente 3 jours. En utilisant un diviseur de 30,42, la retenue sera de (2 000 € x 3 j) ÷ 30,42 = 197,28 €.</p>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Exemple :</strong> Julie, avec un salaire de 2 000 € est absente 3 jours. En utilisant un diviseur de 30,42, la retenue sera de (2 000 € x 3 j) ÷ 30,42 = 197,28 €.</p>
                     <div class="mt-4">
                         <h4 class="text-base font-semibold text-gray-700 mb-2">Calculateur rapide :</h4>
                         <div class="grid grid-cols-2 gap-2">
@@ -611,7 +643,9 @@
                         abs_cp: 0,
                         saisie_salaire: 0,
                         versement_acompte: 0
-                    }
+                    },
+                    mutuelle_sal: 0,
+                    mutuelle_pat: 0,
                 };
                 const finalAdditionalElements = mergeDeep({}, initialAdditionalElements, additionalElements);
                 
@@ -626,7 +660,9 @@
                     netAvantImpots: 0,
                     impots: 0,
                     netAPayer: 0,
-                    taxRate: taxRate // Keep taxRate in payslipData for rendering
+                    taxRate: taxRate,
+                    netSocial: 0,
+                    totalVerse: 0,
                 };
                 
                 // Calcul des éléments du brut
@@ -649,7 +685,6 @@
                     const compAmount = additionalHours10 * compRate;
                     payslipData.brut.elements.push({ libelle: 'Heures comp. à 10%', base: additionalHours10, taux: compRate, montant: compAmount });
                 }
-                
                 if (additionalHours25 > 0) {
                     const compRate = hourlyRate * 1.25;
                     const compAmount = additionalHours25 * compRate;
@@ -697,41 +732,40 @@
                 const SMIC_CORRESPONDANT = customRates.SMIC_Proratise || SMIC_BRUT_MONTH;
 
                 // --- Section Santé ---
-                if (payslipData.brut.total > 2.5 * SMIC_CORRESPONDANT) {
-                    addCotisation('Santé - Sécurité sociale (taux plein)', baseDeplafonnee, 0, 0, 0.13, baseDeplafonnee * 0.13, 'Taux patronal plein appliqué lorsque le salaire brut est supérieur à 2.5 SMIC.');
-                } else {
-                    addCotisation('Santé - Sécurité sociale (taux réduit)', baseDeplafonnee, 0, 0, 0.07, baseDeplafonnee * 0.07, 'Taux patronal réduit appliqué lorsque le salaire brut est inférieur ou égal à 2.5 SMIC.');
-                }
-                addCotisation('Accidents du travail - maladies professionnelles', baseDeplafonnee, 0, 0, customRates.ATMP_Pat || 0, baseDeplafonnee * (customRates.ATMP_Pat || 0), 'Financée par l\'employeur, couvre les risques liés au travail. Taux dépendant de l\'activité de l\'entreprise.');
+                const tauxMaladiePat = payslipData.brut.total > 2.5 * SMIC_CORRESPONDANT ? rates.SS_Maladie_Plein.pat : rates.SS_Maladie_Reduit.pat;
+                addCotisation('Santé - Sécurité sociale (taux réduit)', baseDeplafonnee, rates.SS_Maladie_Reduit.sal, 0, rates.SS_Maladie_Reduit.pat, baseDeplafonnee * rates.SS_Maladie_Reduit.pat, 'Taux patronal réduit (7 %) appliqué lorsque le salaire brut est inférieur ou égal à 2.5 SMIC.');
+                addCotisation('Santé - Sécurité sociale (taux plein)', baseDeplafonnee, rates.SS_Maladie_Plein.sal, 0, rates.SS_Maladie_Plein.pat, baseDeplafonnee * rates.SS_Maladie_Plein.pat, 'Taux patronal plein (13 %) appliqué lorsque le salaire brut est supérieur à 2.5 SMIC.');
+
+                addCotisation('Accidents du travail - maladies professionnelles', baseDeplafonnee, rates.ATMP.sal, 0, customRates.ATMP_Pat || 0, baseDeplafonnee * (customRates.ATMP_Pat || 0), 'Financée par l\'employeur, couvre les risques liés au travail. Taux dépendant de l\'activité de l\'entreprise.');
                 
                 // --- Section Retraite ---
-                addCotisation('Retraite - Sécurité Sociale plafonnée', basePlafonnee, 0.069, basePlafonnee * 0.069, 0.0855, basePlafonnee * 0.0855, 'Financement de la retraite de base, calculée sur la part du salaire jusqu\'au Plafond de la Sécurité Sociale (PSS).');
-                addCotisation('Retraite - Sécurité Sociale déplafonée', baseDeplafonnee, 0.004, baseDeplafonnee * 0.004, 0.019, baseDeplafonnee * 0.019, 'Financement de la retraite de base, calculée sur la totalité du salaire brut.');
+                addCotisation('Retraite - Sécurité Sociale plafonnée', basePlafonnee, rates.SS_Vieillesse_Plafonnee.sal, basePlafonnee * rates.SS_Vieillesse_Plafonnee.sal, rates.SS_Vieillesse_Plafonnee.pat, basePlafonnee * rates.SS_Vieillesse_Plafonnee.pat, 'Financement de la retraite de base, calculée sur la part du salaire jusqu\'au Plafond de la Sécurité Sociale (PSS).');
+                addCotisation('Retraite - Sécurité Sociale déplafonée', baseDeplafonnee, rates.SS_Vieillesse_Deplafonnee.sal, baseDeplafonnee * rates.SS_Vieillesse_Deplafonnee.sal, rates.SS_Vieillesse_Deplafonnee.pat, baseDeplafonnee * rates.SS_Vieillesse_Deplafonnee.pat, 'Financement de la retraite de base, calculée sur la totalité du salaire brut.');
                 
                 let baseT1 = Math.min(baseDeplafonnee, customRates.PSS_Proratise || pmssProratise);
                 let baseT2 = Math.max(0, baseDeplafonnee - (customRates.PSS_Proratise || pmssProratise));
                 
-                addCotisation('Retraite - Complémentaire T1 (AGIRC-ARRCO)', baseT1, 0.0315, baseT1 * 0.0315, 0.0472, baseT1 * 0.0472, 'Retraite complémentaire sur la part du salaire jusqu\'au PSS.');
+                addCotisation('Retraite - Complémentaire T1 (AGIRC-ARRCO)', baseT1, rates.AGIRC_ARRCO_T1.sal, baseT1 * rates.AGIRC_ARRCO_T1.sal, rates.AGIRC_ARRCO_T1.pat, baseT1 * rates.AGIRC_ARRCO_T1.pat, 'Retraite complémentaire sur la part du salaire jusqu\'au PSS.');
                 if (baseT2 > 0) {
-                    addCotisation('Retraite - Complémentaire T2 (AGIRC-ARRCO)', baseT2, 0.0864, baseT2 * 0.0864, 0.1296, baseT2 * 0.1296, 'Retraite complémentaire sur la part du salaire au-delà du PSS.');
+                    addCotisation('Retraite - Complémentaire T2 (AGIRC-ARRCO)', baseT2, rates.AGIRC_ARRCO_T2.sal, baseT2 * rates.AGIRC_ARRCO_T2.sal, rates.AGIRC_ARRCO_T2.pat, baseT2 * rates.AGIRC_ARRCO_T2.pat, 'Retraite complémentaire sur la part du salaire au-delà du PSS.');
                 }
                 
-                addCotisation('Retraite - Contribution d\'équilibre général T1 (CEG)', baseT1, 0.005, baseT1 * 0.005, 0.0075, baseT1 * 0.0075, 'Contribution pour l\'équilibre du régime de retraite complémentaire, sur la tranche 1.');
+                addCotisation('Retraite - Contribution d\'équilibre général T1 (CEG)', baseT1, rates.AGIRC_ARRCO_CEG.sal, baseT1 * rates.AGIRC_ARRCO_CEG.sal, rates.AGIRC_ARRCO_CEG.pat, baseT1 * rates.AGIRC_ARRCO_CEG.pat, 'Contribution pour l\'équilibre du régime de retraite complémentaire, sur la tranche 1.');
                 if (baseT2 > 0) {
-                    addCotisation('Retraite - Contribution d\'équilibre général T2 (CEG)', baseT2, 0.005, baseT2 * 0.005, 0.0075, baseT2 * 0.0075, 'Contribution pour l\'équilibre du régime de retraite complémentaire, sur la tranche 2.');
+                    addCotisation('Retraite - Contribution d\'équilibre général T2 (CEG)', baseT2, rates.AGIRC_ARRCO_CEG.sal, baseT2 * rates.AGIRC_ARRCO_CEG.sal, rates.AGIRC_ARRCO_CEG.pat, baseT2 * rates.AGIRC_ARRCO_CEG.pat, 'Contribution pour l\'équilibre du régime de retraite complémentaire, sur la tranche 2.');
                 }
 
                 if (payslipData.brut.total > (customRates.PSS_Proratise || pmssProratise)) {
-                    addCotisation('Retraite - Contribution d\'équilibre technique (CET)', baseDeplafonnee, 0.0023, baseDeplafonnee * 0.0023, 0.0035, baseDeplafonnee * 0.0035, 'Contribution d\'équilibre technique si le salaire dépasse le PSS.');
+                    addCotisation('Retraite - Contribution d\'équilibre technique (CET)', baseDeplafonnee, rates.AGIRC_ARRCO_CET.sal, baseDeplafonnee * rates.AGIRC_ARRCO_CET.sal, rates.AGIRC_ARRCO_CET.pat, baseDeplafonnee * rates.AGIRC_ARRCO_CET.pat, 'Contribution d\'équilibre technique si le salaire dépasse le PSS.');
                 }
 
                 if (status === 'cadre') {
-                    addCotisation('Retraite - APEC', baseDeplafonnee, 0.00024, baseDeplafonnee * 0.00024, 0.00036, baseDeplafonnee * 0.00036, 'Cotisation spécifique pour l\'Association Pour l\'Emploi des Cadres.');
+                    addCotisation('Retraite - APEC', baseDeplafonnee, rates.APEC.sal, baseDeplafonnee * rates.APEC.sal, rates.APEC.pat, baseDeplafonnee * rates.APEC.pat, 'Cotisation spécifique pour l\'Association Pour l\'Emploi des Cadres.');
                 }
 
                 // --- Section Assurance chômage ---
-                addCotisation('Assurance chômage', baseDeplafonnee, 0, 0, 0.0405, baseDeplafonnee * 0.0405, 'Finance les allocations de chômage.');
-                addCotisation('AGS', baseDeplafonnee, 0, 0, 0.0019, baseDeplafonnee * 0.0019, 'Fonds de garantie des salaires, pour les employeurs en difficulté.');
+                addCotisation('Assurance chômage', baseDeplafonnee, rates.Assurance_Chomage.sal, 0, rates.Assurance_Chomage.pat, baseDeplafonnee * rates.Assurance_Chomage.pat, 'Finance les allocations de chômage.');
+                addCotisation('AGS', baseDeplafonnee, rates.AGS.sal, 0, rates.AGS.pat, baseDeplafonnee * rates.AGS.pat, 'Fonds de garantie des salaires, pour les employeurs en difficulté.');
 
                 // --- Section CSG/CRDS ---
                 const csg_deductible_val = baseCSG * 0.068;
@@ -748,6 +782,8 @@
                 let netAPayer = netAvantImpots - impots;
                 
                 const totalVerse = payslipData.brut.total + payslipData.totalPatronal;
+                
+                payslipData.netSocial = payslipData.brut.total - (payslipData.totalSalarial - csg_deductible_val);
 
                 return {
                     ...payslipData,
@@ -1710,6 +1746,473 @@
                                     <p>Net Imposable = ${formatEuro(919.80)} (selon doc.)</p>
                                     <p><strong>Net à Payer :</strong> Net avant impôt - Impôt + Remboursement de frais - AN. </p>
                                     <p>Net à Payer = ${formatEuro(878.70)} - ${formatEuro(46.99)} + ${formatEuro(100)} - ${formatEuro(32.10)} = ${formatEuro(899.61)}. Le document donne ${formatEuro(814.14)}, il y a un écart.</p>
+                                </div>
+                            `;
+                            break;
+                        case 'marcel':
+                            employeeName = "M. MARCEL";
+                            status = "non-cadre";
+                            congés = { cp: { acquis: 2.08, pris: 0, solde: 2.08 }, rtt: { acquis: 0, pris: 0, solde: 0 } };
+                            data = {
+                                hours: 151.67,
+                                hourlyRate: 12.50,
+                                overtimeHours25: 0,
+                                overtimeHours50: 0,
+                                additionalHours10: 0,
+                                additionalHours25: 0,
+                                taxRate: 4.05,
+                                status: status,
+                                jours_presence: 30,
+                                pmss: 3925.00,
+                                customRates: {
+                                    ATMP_Pat: 0.02,
+                                    VM_Pat: 0.0065,
+                                    FNAL_Pat: 0.005,
+                                    reduction_coeff: 0.3234,
+                                    Mutuelle_Sal: 0.0075,
+                                    Mutuelle_Pat: 0.0075,
+                                    Prevoyance_NonCadre_Sal: 0.005,
+                                    Prevoyance_NonCadre_Pat: 0.015,
+                                    PSS_Proratise: 3925.00
+                                },
+                                additionalElements: {
+                                    primes: 0,
+                                    avantage_en_nature: 0,
+                                    indemnite_kilométrique: 0,
+                                    deductions: { abs_sans_solde: 0, abs_maladie: 0, abs_cp: 0, saisie_salaire: 0, versement_acompte: 0 },
+                                    mutuelle_sal: 30.64,
+                                    mutuelle_pat: 30.64,
+                                    prevoyance_non_cadre_sal: 9.50,
+                                    prevoyance_non_cadre_pat: 28.50
+                                },
+                                entreprise: { name: "SA BUROLI (85 salariés)", siret: "XXXX", naf: "XXXX", convention: "IDCC 573" }
+                            };
+                            correctionText = `
+                                <div class="collapsible-header">
+                                    <span>Calcul du Salaire Brut</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Salaire de base :</strong> 151.67 h x 12.50 € = ${formatEuro(1895.88)}</p>
+                                    <p><strong>Salaire Brut Total :</strong> ${formatEuro(1895.88)}</p>
+                                </div>
+                                <div class="collapsible-header">
+                                    <span>Analyse des Taux et Cotisations</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Réduction Générale :</strong> Le coefficient de 0.3234 est appliqué pour une entreprise de plus de 50 salariés.</p>
+                                    <p>Coefficient = $$(0.3234 / 0.6) \times (((1.6 \times ${SMIC_BRUT_MONTH}) / 1895.88) - 1) = 0.2798$$</p>
+                                    <p>Réduction = ${formatEuro(1895.88)} x 0.2798 = ${formatEuro(530.41)}</p>
+                                </div>
+                            `;
+                            break;
+                        case 'laure':
+                            employeeName = "Mme LAURE";
+                            status = "non-cadre";
+                            congés = { cp: { acquis: 2.08, pris: 0, solde: 2.08 }, rtt: { acquis: 0, pris: 0, solde: 0 } };
+                            data = {
+                                hours: 151.67,
+                                hourlyRate: 13.845,
+                                overtimeHours25: 0,
+                                overtimeHours50: 0,
+                                additionalHours10: 0,
+                                additionalHours25: 0,
+                                taxRate: 4,
+                                status: status,
+                                jours_presence: 30,
+                                pmss: 3925.00,
+                                customRates: {
+                                    ATMP_Pat: 0.02,
+                                    VM_Pat: 0.02,
+                                    FNAL_Pat: 0.001,
+                                    reduction_coeff: 0.3194,
+                                    Mutuelle_Sal: 0.0,
+                                    Mutuelle_Pat: 0.0,
+                                    Prevoyance_NonCadre_Sal: 0.005,
+                                    Prevoyance_NonCadre_Pat: 0.015,
+                                    PSS_Proratise: 3925.00
+                                },
+                                additionalElements: {
+                                    primes: 0,
+                                    avantage_en_nature: 0,
+                                    indemnite_kilométrique: 0,
+                                    deductions: { abs_sans_solde: 0, abs_maladie: 0, abs_cp: 0, saisie_salaire: 0, versement_acompte: 0 },
+                                    mutuelle_sal: 40,
+                                    mutuelle_pat: 60,
+                                    forfaitSocialBase: 60
+                                },
+                                entreprise: { name: "SA BUROLI (11 salariés)", siret: "XXXX", naf: "XXXX", convention: "IDCC 573" }
+                            };
+                            correctionText = `
+                                <div class="collapsible-header">
+                                    <span>Calcul du Salaire Brut</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Salaire de base :</strong> 151.67 h x 13.845 € = ${formatEuro(2100.00)}</p>
+                                    <p><strong>Salaire Brut Total :</strong> ${formatEuro(2100.00)}</p>
+                                </div>
+                                <div class="collapsible-header">
+                                    <span>Analyse des Taux et Cotisations</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Réduction Générale :</strong> Le salaire est < 1.6 SMIC, donc la réduction générale s'applique. L'entreprise a moins de 20 salariés, donc le coefficient est de 0.3194.</p>
+                                    <p>Coefficient = $$(0.3194 / 0.6) \times (((1.6 \times ${SMIC_BRUT_MONTH}) / 2100) - 1) = 0.1793$$</p>
+                                    <p>Réduction = ${formatEuro(2100)} x 0.1793 = ${formatEuro(376.53)}</p>
+                                </div>
+                            `;
+                            break;
+                        case 'dupont':
+                            employeeName = "M. DUPONT";
+                            status = "non-cadre";
+                            congés = { cp: { acquis: 2.08, pris: 0, solde: 2.08 }, rtt: { acquis: 0, pris: 0, solde: 0 } };
+                            data = {
+                                hours: 151.67,
+                                hourlyRate: 16.48,
+                                overtimeHours25: 0,
+                                overtimeHours50: 0,
+                                additionalHours10: 0,
+                                additionalHours25: 0,
+                                taxRate: 6,
+                                status: status,
+                                jours_presence: 30,
+                                pmss: 3925.00,
+                                customRates: {
+                                    ATMP_Pat: 0.02,
+                                    VM_Pat: 0.0,
+                                    FNAL_Pat: 0.001,
+                                    reduction_coeff: 0.3206,
+                                    Mutuelle_Sal: 0.0075,
+                                    Mutuelle_Pat: 0.0075,
+                                    Prevoyance_NonCadre_Sal: 0.005,
+                                    Prevoyance_NonCadre_Pat: 0.015,
+                                    PSS_Proratise: 3925.00
+                                },
+                                additionalElements: {
+                                    primes: 0,
+                                    avantage_en_nature: 0,
+                                    indemnite_kilométrique: 0,
+                                    deductions: { abs_sans_solde: 0, abs_maladie: 0, abs_cp: 0, saisie_salaire: 0, versement_acompte: 0 },
+                                    mutuelle_sal: 29.44,
+                                    mutuelle_pat: 29.44
+                                },
+                                entreprise: { name: "SA BUROLI (6 salariés)", siret: "XXXX", naf: "XXXX", convention: "IDCC 573" }
+                            };
+                            correctionText = `
+                                <div class="collapsible-header">
+                                    <span>Calcul du Salaire Brut</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Salaire de base :</strong> 151.67 h x 16.48 € = ${formatEuro(2500.00)}</p>
+                                    <p><strong>Salaire Brut Total :</strong> ${formatEuro(2500.00)}</p>
+                                </div>
+                                <div class="collapsible-header">
+                                    <span>Analyse des Taux et Cotisations</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Réduction Générale :</strong> Le salaire est < 1.6 SMIC, donc la réduction générale s'applique. L'entreprise a moins de 20 salariés, donc le coefficient est de 0.3206.</p>
+                                    <p>Coefficient = $$(0.3206 / 0.6) \times (((1.6 \times ${SMIC_BRUT_MONTH}) / 2500) - 1) = 0.1039$$</p>
+                                    <p>Réduction = ${formatEuro(2500)} x 0.1039 = ${formatEuro(259.75)}</p>
+                                </div>
+                            `;
+                            break;
+                        case 'simon':
+                            employeeName = "M. SIMON";
+                            status = "non-cadre";
+                            congés = { cp: { acquis: 2.08, pris: 0, solde: 2.08 }, rtt: { acquis: 0, pris: 0, solde: 0 } };
+                            data = {
+                                hours: 151.67,
+                                hourlyRate: 9.88,
+                                overtimeHours25: 0,
+                                overtimeHours50: 0,
+                                additionalHours10: 2,
+                                additionalHours25: 4,
+                                taxRate: 3,
+                                status: status,
+                                jours_presence: 30,
+                                pmss: 3925.00,
+                                customRates: {
+                                    ATMP_Pat: 0.02,
+                                    VM_Pat: 0.0065,
+                                    FNAL_Pat: 0.005,
+                                    reduction_coeff: 0.3234,
+                                    Mutuelle_Sal: 0.0075,
+                                    Mutuelle_Pat: 0.0075,
+                                    Prevoyance_NonCadre_Sal: 0.005,
+                                    Prevoyance_NonCadre_Pat: 0.015,
+                                    PSS_Proratise: 3925.00
+                                },
+                                additionalElements: {
+                                    primes: 0,
+                                    avantage_en_nature: 0,
+                                    indemnite_kilométrique: 0,
+                                    deductions: { abs_sans_solde: 0, abs_maladie: 0, abs_cp: 0, saisie_salaire: 0, versement_acompte: 100 },
+                                    mutuelle_sal: 29.44,
+                                    mutuelle_pat: 29.44
+                                },
+                                entreprise: { name: "SA BUROLI (85 salariés)", siret: "XXXX", naf: "XXXX", convention: "IDCC 573" }
+                            };
+                            correctionText = `
+                                <div class="collapsible-header">
+                                    <span>Calcul du Salaire Brut</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Salaire de base :</strong> 151.67 h x 9.88 € = ${formatEuro(1500.00)}</p>
+                                    <p><strong>Heures complémentaires (10%) :</strong> 2 h x 10.87 € = ${formatEuro(21.74)}</p>
+                                    <p><strong>Heures complémentaires (25%) :</strong> 4 h x 12.35 € = ${formatEuro(49.40)}</p>
+                                    <p><strong>Salaire Brut Total :</strong> ${formatEuro(1571.14)}</p>
+                                </div>
+                                <div class="collapsible-header">
+                                    <span>Analyse des Taux et Cotisations</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Réduction Générale :</strong> Le salaire est < 1.6 SMIC, donc la réduction générale s'applique. L'entreprise a plus de 50 salariés, donc le coefficient est de 0.3234.</p>
+                                    <p>Coefficient = $$(0.3234 / 0.6) \times (((1.6 \times ${SMIC_BRUT_MONTH}) / 1571.14) - 1) = 0.3013$$</p>
+                                    <p>Réduction = ${formatEuro(1571.14)} x 0.3013 = ${formatEuro(473.40)}</p>
+                                </div>
+                            `;
+                            break;
+                        case 'eliot':
+                            employeeName = "Eliot CODEX";
+                            status = "non-cadre";
+                            congés = { cp: { acquis: 2.08, pris: 10, solde: -7.92 }, rtt: { acquis: 0, pris: 0, solde: 0 } };
+                            data = {
+                                hours: 151.67,
+                                hourlyRate: 22.38,
+                                overtimeHours25: 1,
+                                overtimeHours50: 0,
+                                additionalHours10: 0,
+                                additionalHours25: 0,
+                                taxRate: 8,
+                                status: status,
+                                jours_presence: 30,
+                                pmss: 3925.00,
+                                customRates: {
+                                    ATMP_Pat: 0.02,
+                                    VM_Pat: 0.0,
+                                    FNAL_Pat: 0.005,
+                                    reduction_coeff: 0.3234,
+                                    Mutuelle_Sal: 0.0,
+                                    Mutuelle_Pat: 0.0,
+                                    Prevoyance_NonCadre_Sal: 0.0,
+                                    Prevoyance_NonCadre_Pat: 0.0,
+                                    PSS_Proratise: 3925.00
+                                },
+                                additionalElements: {
+                                    primes: 0,
+                                    avantage_en_nature: 0,
+                                    indemnite_kilométrique: 0,
+                                    deductions: {
+                                        abs_sans_solde: 0,
+                                        abs_maladie: 0,
+                                        abs_cp: 147.25,
+                                        saisie_salaire: 0,
+                                        versement_acompte: 0
+                                    },
+                                    mutuelle_sal: 43.20,
+                                    mutuelle_pat: 43.20,
+                                    forfaitSocialBase: 0,
+                                    reduction_Tepa: 0
+                                },
+                                entreprise: { name: "SA BUROLI", siret: "99500243300010", naf: "4665Z", convention: "IDCC 573" }
+                            };
+                            correctionText = `
+                                <div class="collapsible-header">
+                                    <span>Calcul du Salaire Brut</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Salaire de base :</strong> 151.67 h x 22.38 € = ${formatEuro(3394.04)}</p>
+                                    <p><strong>Retenue pour absence CP :</strong> Le salarié a pris 10 jours de congés payés. Le calcul est basé sur la méthode du 26ème, soit ${formatEuro(3394.04 / 26)} par jour. Soit ${formatEuro(130.54 * 10)} = ${formatEuro(1305.40)}.</p>
+                                    <p><strong>Salaire Brut Total :</strong> ${formatEuro(2088.64)}</p>
+                                </div>
+                                <div class="collapsible-header">
+                                    <span>Analyse des Taux et Cotisations</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Réduction Générale :</strong> Le salaire est > 1.6 SMIC, donc pas de réduction générale.</p>
+                                    <p><strong>Assurance Maladie :</strong> Le salaire est > 2.5 SMIC, donc taux de 13%.</p>
+                                </div>
+                            `;
+                            break;
+                        case 'samy':
+                             employeeName = "Samy RODIA";
+                            status = "non-cadre";
+                            congés = { cp: { acquis: 2.08, pris: 0, solde: 2.08 }, rtt: { acquis: 0, pris: 0, solde: 0 } };
+                            data = {
+                                hours: 151.67,
+                                hourlyRate: 16.48,
+                                overtimeHours25: 0,
+                                overtimeHours50: 0,
+                                additionalHours10: 0,
+                                additionalHours25: 0,
+                                taxRate: 4.05,
+                                status: status,
+                                jours_presence: 30,
+                                pmss: 3925.00,
+                                customRates: {
+                                    ATMP_Pat: 0.02,
+                                    VM_Pat: 0.0065,
+                                    FNAL_Pat: 0.005,
+                                    reduction_coeff: 0.3234,
+                                    Mutuelle_Sal: 0.0,
+                                    Mutuelle_Pat: 0.0,
+                                    Prevoyance_NonCadre_Sal: 0.0,
+                                    Prevoyance_NonCadre_Pat: 0.0,
+                                    PSS_Proratise: 3925.00
+                                },
+                                additionalElements: {
+                                    primes: 0,
+                                    avantage_en_nature: 0,
+                                    indemnite_kilométrique: 0,
+                                    deductions: {
+                                        abs_sans_solde: 0,
+                                        abs_maladie: 0,
+                                        abs_cp: 0,
+                                        saisie_salaire: 0,
+                                        versement_acompte: 0
+                                    },
+                                    mutuelle_sal: 43.20,
+                                    mutuelle_pat: 43.20,
+                                    forfaitSocialBase: 0,
+                                    reduction_Tepa: 0
+                                },
+                                entreprise: { name: "SA BUROLI", siret: "99500243300010", naf: "4665Z", convention: "IDCC 573" }
+                            };
+                            correctionText = `
+                                <div class="collapsible-header">
+                                    <span>Calcul du Salaire Brut</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Salaire de base :</strong> 151.67 h x 16.48 € = ${formatEuro(2500.00)}</p>
+                                    <p><strong>Salaire Brut Total :</strong> ${formatEuro(2500.00)}</p>
+                                </div>
+                                <div class="collapsible-header">
+                                    <span>Analyse des Taux et Cotisations</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Réduction Générale :</strong> Le salaire est > 1.6 SMIC, donc pas de réduction générale.</p>
+                                    <p><strong>Assurance Maladie :</strong> Le salaire est > 2.5 SMIC, donc taux de 13%.</p>
+                                </div>
+                            `;
+                            break;
+                        case 'leo':
+                            employeeName = "Léo BURO";
+                            status = "non-cadre";
+                            congés = { cp: { acquis: 2.08, pris: 0, solde: 2.08 }, rtt: { acquis: 0, pris: 0, solde: 0 } };
+                            data = {
+                                hours: 151.67,
+                                hourlyRate: 19.78,
+                                overtimeHours25: 12,
+                                overtimeHours50: 2,
+                                additionalHours10: 0,
+                                additionalHours25: 0,
+                                taxRate: 4.05,
+                                status: status,
+                                jours_presence: 30,
+                                pmss: 3925.00,
+                                customRates: {
+                                    ATMP_Pat: 0.02,
+                                    VM_Pat: 0.0065,
+                                    FNAL_Pat: 0.005,
+                                    reduction_coeff: 0.3234,
+                                    Mutuelle_Sal: 0.0,
+                                    Mutuelle_Pat: 0.0,
+                                    Prevoyance_NonCadre_Sal: 0.0,
+                                    Prevoyance_NonCadre_Pat: 0.0,
+                                    PSS_Proratise: 3925.00
+                                },
+                                additionalElements: {
+                                    primes: 0,
+                                    avantage_en_nature: 1039.56,
+                                    indemnite_kilométrique: 0,
+                                    deductions: {
+                                        abs_sans_solde: 0,
+                                        abs_maladie: 0,
+                                        abs_cp: 0,
+                                        saisie_salaire: 0,
+                                        versement_acompte: 1000
+                                    },
+                                    mutuelle_sal: 72,
+                                    mutuelle_pat: 72,
+                                    forfaitSocialBase: 72
+                                },
+                                entreprise: { name: "SA BUROLI", siret: "99500243300010", naf: "4665Z", convention: "IDCC 573" }
+                            };
+                            correctionText = `
+                                <div class="collapsible-header">
+                                    <span>Calcul du Salaire Brut</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Salaire de base :</strong> 151.67 h x 19.78 € = ${formatEuro(3000.00)}</p>
+                                    <p><strong>Heures supplémentaires :</strong> 12 h x (19.78 x 1.25) + 2 h x (19.78 x 1.50) = ${formatEuro(356.04)}</p>
+                                    <p><strong>Avantage en nature :</strong> ${formatEuro(1039.56)}</p>
+                                    <p><strong>Salaire Brut Total :</strong> ${formatEuro(4395.60)}</p>
+                                </div>
+                                <div class="collapsible-header">
+                                    <span>Analyse des Taux et Cotisations</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Réduction Générale :</strong> Le salaire est > 1.6 SMIC, donc pas de réduction générale.</p>
+                                    <p><strong>Assurance Maladie :</strong> Le salaire est > 2.5 SMIC, donc taux de 13%.</p>
+                                </div>
+                            `;
+                            break;
+                        case 'lina':
+                            employeeName = "Lina CARNET";
+                            status = "cadre";
+                            congés = { cp: { acquis: 2.08, pris: 0, solde: 2.08 }, rtt: { acquis: 0, pris: 0, solde: 0 } };
+                            data = {
+                                hours: 151.67,
+                                hourlyRate: 32.17,
+                                overtimeHours25: 17,
+                                overtimeHours50: 2,
+                                additionalHours10: 0,
+                                additionalHours25: 0,
+                                taxRate: 4.05,
+                                status: status,
+                                jours_presence: 30,
+                                pmss: 3925.00,
+                                customRates: {
+                                    ATMP_Pat: 0.02,
+                                    VM_Pat: 0.0065,
+                                    FNAL_Pat: 0.005,
+                                    Prevoyance_Cadre_TB_Sal: 0.0,
+                                    Prevoyance_Cadre_TB_Pat: 0.015,
+                                    Mutuelle_Sal: 0.0,
+                                    Mutuelle_Pat: 0.0,
+                                    PSS_Proratise: 3925.00
+                                },
+                                additionalElements: {
+                                    primes: 0,
+                                    avantage_en_nature: 94.50,
+                                    indemnite_kilométrique: 0,
+                                    deductions: {
+                                        abs_sans_solde: 0,
+                                        abs_maladie: 0,
+                                        abs_cp: 0,
+                                        saisie_salaire: 0,
+                                        versement_acompte: 0
+                                    },
+                                    mutuelle_sal: 43.20,
+                                    mutuelle_pat: 43.20,
+                                    forfaitSocialBase: 94.50
+                                },
+                                entreprise: { name: "SA BUROLI", siret: "99500243300010", naf: "4665Z", convention: "IDCC 573" }
+                            };
+                            correctionText = `
+                                <div class="collapsible-header">
+                                    <span>Calcul du Salaire Brut</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Salaire de base :</strong> 151.67 h x 32.17 € = ${formatEuro(4875.50)}</p>
+                                    <p><strong>Heures supplémentaires :</strong> 17 h x (32.17 x 1.25) + 2 h x (32.17 x 1.50) = ${formatEuro(830.40)}</p>
+                                    <p><strong>Avantage en nature :</strong> ${formatEuro(94.50)}</p>
+                                    <p><strong>Salaire Brut Total :</strong> ${formatEuro(5800.40)}</p>
+                                </div>
+                                <div class="collapsible-header">
+                                    <span>Analyse des Taux et Cotisations</span>
+                                </div>
+                                <div class="collapsible-content">
+                                    <p><strong>Réduction Générale :</strong> Le salaire est > 1.6 SMIC, donc pas de réduction générale.</p>
+                                    <p><strong>Assurance Maladie :</strong> Le salaire est > 2.5 SMIC, donc taux de 13%.</p>
                                 </div>
                             `;
                             break;
